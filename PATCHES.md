@@ -59,3 +59,5 @@ cross-built with MinGW, not run. macOS: not built here.
 - **Windows ARM64** (aarch64-pc-windows-msvc, v0.1.0+20260603-av.2): built
   natively on a windows-11-arm runner beside x64 (Rust 1.93.1 from
   rustup-init when the image has none). No source change.
+- macOS archives in v0.1.0+20260603-av.2 are carried over unchanged from
+  v0.1.0+20260603-av.1 (Mac runners oversubscribed; no Mac-side change).
