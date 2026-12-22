@@ -56,3 +56,6 @@ cross-built with MinGW, not run. macOS: not built here.
 - **How to play it, at the top of README.md.** A short note on installing and
   starting it with av, or from a release archive; the original text follows
   unchanged.
+- **Windows ARM64** (aarch64-pc-windows-msvc, v0.1.0+20260603-av.2): built
+  natively on a windows-11-arm runner beside x64 (Rust 1.93.1 from
+  rustup-init when the image has none). No source change.

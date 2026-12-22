@@ -78,9 +78,15 @@ jobs:
           path: dist/*
 
   windows:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
     env:
-      TARGET: x86_64-pc-windows-msvc
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,12 +95,19 @@ jobs:
       - name: Build and package
         shell: bash
         run: |
+          # the Windows ARM64 image may come without Rust: install 1.93.1
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$TARGET/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain 1.93.1 --profile minimal
+            export PATH="$USERPROFILE/.cargo/bin:$PATH"
+          fi
+          rustup target add "$TARGET"
           cargo build --release --locked --target "$TARGET"
           EXE=.exe asciiverse/package.sh "$TARGET" "target/$TARGET/release"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.TARGET }}
+          name: ${{ matrix.target }}
           path: dist/*.zip
 
   release:
